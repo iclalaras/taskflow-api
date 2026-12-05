@@ -77,6 +77,6 @@ Yeni görev varsayılan olarak `pending` durumunda ve `medium` önceliğinde olu
 
 ## Belgeler
 
-[Proje tanıtımı](docs/proje-tanitimi.md), [veri modeli](docs/veri-modeli-tasarimi.md) ve [API tasarımı](docs/api-tasarimi.md) sistemin işleyişini ve alan kurallarını açıklar.
+[Proje tanıtımı](docs/proje-tanitimi.md), [Veri Modeli](docs/veri-modeli-tasarimi.md) ve [API Tasarımı](docs/api-tasarimi.md) sistemin işleyişini ve alan kurallarını açıklar.
 
 [Postman ekran görüntüleri](postman%20ekran%20goruntuleri/)
