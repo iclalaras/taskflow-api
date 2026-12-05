@@ -66,7 +66,7 @@ Yeni görev varsayılan olarak `pending` durumunda ve `medium` önceliğinde olu
 
 ## Testler
 
-Proje dizininde `npm test` komutunu çalıştırın. Testler kendi yerel sunucusunu ve geçici görev dosyasını kullanarak beş görev işlemini, yönlendirmeyi ve hata yanıtlarını doğrular. [HTTP testleri](test/tasks.test.js) · [Postman ekran görüntüleri](postman%20ekran%20goruntuleri/)
+[Postman ekran görüntüleri](postman%20ekran%20goruntuleri/)
 
 ## Kod nerede?
 
