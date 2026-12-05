@@ -36,10 +36,10 @@ TaskFlow’da sunucunun giriş dosyası `src/server.js` olarak tanımlanır. Pro
 
 ```bash
 npm pkg set type=module
-npm pkg set 'scripts.start=node src/server.js' 'scripts.dev=node --watch src/server.js' 'scripts.test=node --test'
+npm pkg set 'scripts.start=node src/server.js' 'scripts.dev=node --watch src/server.js'
 ```
 
-Aynı API’yi çalıştırmak için bu depodaki `src/`, `test/` ve `app.json` öğelerini yeni proje dizinine alın. `data/` klasöründe `tasks.json` dosyasını oluşturup başlangıç değeri olarak `[]` yazın. Ardından `npm start` ile sunucuyu başlatın.
+Aynı API’yi çalıştırmak için bu depodaki `src/` ve `app.json` öğelerini yeni proje dizinine alın. `data/` klasöründe `tasks.json` dosyasını oluşturup başlangıç değeri olarak `[]` yazın. Ardından `npm start` ile sunucuyu başlatın.
 
 ## API kullanımı
 
@@ -64,10 +64,6 @@ Yeni görev oluştururken istek gövdesini `application/json` biçiminde gönder
 
 Yeni görev varsayılan olarak `pending` durumunda ve `medium` önceliğinde oluşturulur. Durumunu değiştirmek için oluşturma yanıtındaki `id` ile `PATCH /tasks/:id` adresine `{"status":"in_progress"}` gönderin.
 
-## Testler
-
-[Postman ekran görüntüleri](postman%20ekran%20goruntuleri/)
-
 ## Kod nerede?
 
 | Dosya | Sorumluluk |
@@ -82,3 +78,5 @@ Yeni görev varsayılan olarak `pending` durumunda ve `medium` önceliğinde olu
 ## Belgeler
 
 [Proje tanıtımı](docs/proje-tanitimi.md), [veri modeli](docs/veri-modeli-tasarimi.md) ve [API tasarımı](docs/api-tasarimi.md) sistemin işleyişini ve alan kurallarını açıklar.
+
+[Postman ekran görüntüleri](postman%20ekran%20goruntuleri/)
