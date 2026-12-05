@@ -1,37 +1,72 @@
-# TaskFlow
+# TaskFlow API
 
-Yazılım ekibinin projelere bağlı görevlerini, sorumlularını, durumlarını ve önceliklerini takip etmek için geliştirilen Node.js ve Express REST API'si.
+TaskFlow, yazılım ekiplerinin proje bazında görev takibi yapmasını sağlayan bir REST API’sidir. Her görev bir projeye ve sorumlu çalışana bağlıdır. Ekip üyeleri görevin önceliğini belirleyebilir, çalışma başladığında durumunu güncelleyebilir ve tamamlanan işleri aynı kayıt üzerinden takip edebilir.
+
+API, Node.js ve Express ile çalışır. Görevler yerel bir JSON dosyasında saklanır.
 
 ## Kurulum ve çalıştırma
 
-Node.js 22 veya üzeri ve npm gerekir. Node.js'in standart kurulum paketi npm'i de kurar. Terminalde `node -v` ve `npm -v` komutlarıyla ikisinin de sürümünü kontrol et.
+**Gereksinimler:** Node.js 22 veya üzeri ve npm.
 
-### Dersteki gibi sıfırdan proje oluşturma
-
-Terminalde yeni, boş bir proje klasörü aç ve aşağıdaki komutları sırayla çalıştır:
+Depoyu klonlayın veya GitHub’daki **Code → Download ZIP** seçeneğiyle indirip arşivi açın. Terminalde `package.json` dosyasının bulunduğu klasörde şu komutları çalıştırın:
 
 ```bash
+npm ci
+npm start
+```
+
+`npm ci`, bağımlılıkları `package-lock.json` içinde kayıtlı sürümlerle kurar. Sunucu başladığında görev listesini tarayıcıda açabilir veya Postman’dan `GET` isteği gönderebilirsiniz. [Yerel görev listesi](http://localhost:3000/tasks)
+
+Geliştirme sırasında dosya değişikliklerinde sunucunun yeniden başlaması için `npm run dev` kullanın. Sunucuyu **Ctrl+C** ile durdurabilir, portu `PORT` ortam değişkeniyle ayarlayabilirsiniz.
+
+## Sıfırdan proje oluşturma
+
+Yeni bir Node.js ve Express projesinin temelini oluşturmak için boş bir çalışma dizininde şu komutları çalıştırın:
+
+```bash
+mkdir taskflow-api
+cd taskflow-api
 npm init -y
 npm i express
 ```
 
-1. `npm init -y` varsayılan ayarları kabul ederek projenin `package.json` dosyasını oluşturur.
-2. `npm i express` Express'i `node_modules` klasörüne kurar ve `package.json` içindeki `dependencies` alanına ekler. npm, kurulan sürümleri `package-lock.json` dosyasına kaydeder.
+`npm init -y` varsayılan ayarlarla `package.json` dosyasını oluşturur. `npm i express` Express’i kurar, bağımlılıklara ekler ve kurulan sürümleri `package-lock.json` dosyasına kaydeder.
 
-### Teslim edilen TaskFlow projesini çalıştırma
+TaskFlow’da sunucunun giriş dosyası `src/server.js` olarak tanımlanır. Projede kullanılan ES modülü biçimini ve npm komutlarını yeni projeye eklemek için:
 
-1. GitHub repo sayfasında **Code → Download ZIP** seçeneğini kullan ve arşivi çıkar.
-2. Terminalde projeyle birlikte gelen `package.json` ve `package-lock.json` dosyalarının bulunduğu klasöre geç.
-3. Kilit dosyasındaki bağımlılıkları kurmak için `npm ci` çalıştır.
-4. Sunucuyu `npm start` ile başlat. Geliştirme sırasında dosya değişikliklerinde yeniden başlatmak için `npm run dev` kullanabilirsin.
-5. Postman'da GET yöntemini seç, `http://localhost:3000/tasks` adresine istek gönder. Kayıt yoksa 200 OK ve `{"message":"Henüz görev yok."}` döner. Terminalde aynı isteğin zamanını, yöntemini ve adresini görebilirsin.
-6. Sunucuyu durdurmak için terminalde Ctrl+C kullan. Farklı bir port gerekirse PORT ortam değişkenini ayarla.
+```bash
+npm pkg set type=module
+npm pkg set 'scripts.start=node src/server.js' 'scripts.dev=node --watch src/server.js' 'scripts.test=node --test'
+```
 
-## Görev işlemleri
+Aynı API’yi çalıştırmak için bu depodaki `src/`, `test/` ve `app.json` öğelerini yeni proje dizinine alın. `data/` klasöründe `tasks.json` dosyasını oluşturup başlangıç değeri olarak `[]` yazın. Ardından `npm start` ile sunucuyu başlatın.
 
-`POST /tasks` ile görev oluşturulur, `GET /tasks` ile görevler listelenir. Görev oluştururken `project`, `title`, `description` ve `assignee` alanlarını JSON olarak gönder. Durum ve öncelik belirtilmezse yeni görev `pending` ve `medium` değerleriyle başlar.
+## API kullanımı
 
-Oluşturma yanıtındaki kimliği kullanarak `PATCH /tasks/:id` adresine yalnızca değişecek alanları gönder. Örneğin `{"assignee":"Ece","priority":"high"}` sorumluyu ve önceliği birlikte günceller. Tek görevi okumak için `GET /tasks/:id`, silmek için `DELETE /tasks/:id` kullan. Veriler `data/tasks.json` dosyasına kaydedilir. Logger her isteği konsola yazar.
+| İşlem | Yöntem ve yol | Başarılı yanıt |
+| --- | --- | --- |
+| Görev oluşturma | `POST /tasks` | `201 Created` |
+| Görevleri listeleme | `GET /tasks` | `200 OK` |
+| Görev detayını görüntüleme | `GET /tasks/:id` | `200 OK` |
+| Görev alanlarını güncelleme | `PATCH /tasks/:id` | `200 OK` |
+| Görev silme | `DELETE /tasks/:id` | `204 No Content` |
+
+Yeni görev oluştururken istek gövdesini `application/json` biçiminde gönderin:
+
+```json
+{
+  "project": "Müşteri Portalı",
+  "title": "Şifre sıfırlama bağlantısı ekle",
+  "description": "Giriş ekranına şifre sıfırlama bağlantısı ekle.",
+  "assignee": "Deniz"
+}
+```
+
+Yeni görev varsayılan olarak `pending` durumunda ve `medium` önceliğinde oluşturulur. Durumunu değiştirmek için oluşturma yanıtındaki `id` ile `PATCH /tasks/:id` adresine `{"status":"in_progress"}` gönderin.
+
+## Testler
+
+Proje dizininde `npm test` komutunu çalıştırın. Testler kendi yerel sunucusunu ve geçici görev dosyasını kullanarak beş görev işlemini, yönlendirmeyi ve hata yanıtlarını doğrular. [HTTP testleri](test/tasks.test.js) · [Postman ekran görüntüleri](postman%20ekran%20goruntuleri/)
 
 ## Kod nerede?
 
@@ -44,16 +79,6 @@ Oluşturma yanıtındaki kimliği kullanarak `PATCH /tasks/:id` adresine yalnız
 | [validateFields.js](src/tasks/validateFields.js) ve [taskStore.js](src/taskStore.js) | Ortak alan doğrulaması ve JSON dosyasını okuma veya güncelleme. |
 | [logger.js](src/logger.js) ve [handleError.js](src/handleError.js) | İstek kaydı ve hata yanıtları. |
 
-`package.json` npm komutlarını ve bağımlılıkları tanımlar. npm bu bağımlılıkları `node_modules` içine kurar. Uygulama kodu `src` altındadır.
+## Belgeler
 
-## Test
-
-`npm test` geçici bir görev dosyası ve yerel sunucu ile [HTTP testlerini](test/tasks.test.js) çalıştırır. Testler beş görev işlemini, yönlendirmeyi ve hata yanıtlarını kontrol eder.
-
-## Aşama 1 çıktıları
-
-1. [Proje Tanıtım Dokümanı](docs/proje-tanitimi.md)
-2. [Veri Modeli Tasarımı](docs/veri-modeli-tasarimi.md)
-3. [API Tasarım Dokümanı](docs/api-tasarimi.md)
-
-- [Yönerge, puanlama ve teslim kontrol listesi](docs/yonerge-kontrolu.md)
+[Proje tanıtımı](docs/proje-tanitimi.md), [veri modeli](docs/veri-modeli-tasarimi.md) ve [API tasarımı](docs/api-tasarimi.md) sistemin işleyişini ve alan kurallarını açıklar.
