@@ -2,7 +2,7 @@
 
 ## Amaç
 
-Software Persona ve TNC Group işbirliğiyle yürütülen Node.js ile Backend Programlama eğitiminin bu bitirme projesinde, bir yazılım ekibinin görev ve proje takibini sağlayan bir REST API geliştiriyoruz. Ekip, aynı görev kaydı üzerinden üç soruya yanıt bulabilmeli. İş hangi projeye ait? Kim üstlendi? Hangi aşamada?
+Node.js ile Backend Programlama eğitiminin bu bitirme projesinde, bir yazılım ekibinin görev ve proje takibini sağlayan bir REST API geliştiriyoruz. Ekip, aynı görev kaydı üzerinden üç soruya yanıt bulabilmeli. İş hangi projeye ait? Kim üstlendi? Hangi aşamada?
 
 ## Senaryo
 

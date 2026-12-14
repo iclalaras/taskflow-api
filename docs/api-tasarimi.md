@@ -7,7 +7,7 @@ Beş görev işlemi aşağıdaki yollar üzerinden kullanılabilir.
 | Yöntem ve yol | İstek | Başarılı yanıt |
 | --- | --- | --- |
 | POST /tasks | Yeni görevin alanları | 201 ve oluşturulan görev |
-| GET /tasks | Gövde gerekmez | 200 ve kayıtlı görevlerin dizisi. Kayıt yoksa JSON yanıtı `{"message":"Henüz görev yok."}` olur. Tarayıcıda aynı mesaj sayfa olarak gösterilir. |
+| GET /tasks | Gövde gerekmez | 200 ve görevleri içeren JSON dizisi. Kayıt yoksa `[]` döner. |
 | GET /tasks/:id | Yolda görev kimliği | 200 ve tek görev |
 | PATCH /tasks/:id | Değişen alanlar, örneğin status | 200 ve güncel görev |
 | DELETE /tasks/:id | Yolda görev kimliği | 204, boş yanıt gövdesi |

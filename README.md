@@ -19,28 +19,6 @@ npm start
 
 Geliştirme sırasında dosya değişikliklerinde sunucunun yeniden başlaması için `npm run dev` kullanın. Sunucuyu **Ctrl+C** ile durdurabilir, portu `PORT` ortam değişkeniyle ayarlayabilirsiniz.
 
-## Sıfırdan proje oluşturma
-
-Yeni bir Node.js ve Express projesinin temelini oluşturmak için boş bir çalışma dizininde şu komutları çalıştırın:
-
-```bash
-mkdir taskflow-api
-cd taskflow-api
-npm init -y
-npm i express
-```
-
-`npm init -y` varsayılan ayarlarla `package.json` dosyasını oluşturur. `npm i express` Express’i kurar, bağımlılıklara ekler ve kurulan sürümleri `package-lock.json` dosyasına kaydeder.
-
-TaskFlow’da sunucunun giriş dosyası `src/server.js` olarak tanımlanır. Projede kullanılan ES modülü biçimini ve npm komutlarını yeni projeye eklemek için:
-
-```bash
-npm pkg set type=module
-npm pkg set 'scripts.start=node src/server.js' 'scripts.dev=node --watch src/server.js'
-```
-
-Aynı API’yi çalıştırmak için bu depodaki `src/` ve `app.json` öğelerini yeni proje dizinine alın. `data/` klasöründe `tasks.json` dosyasını oluşturup başlangıç değeri olarak `[]` yazın. Ardından `npm start` ile sunucuyu başlatın.
-
 ## API kullanımı
 
 | İşlem | Yöntem ve yol | Başarılı yanıt |
@@ -79,4 +57,4 @@ Yeni görev varsayılan olarak `pending` durumunda ve `medium` önceliğinde olu
 
 [Proje tanıtımı](docs/proje-tanitimi.md), [Veri Modeli](docs/veri-modeli-tasarimi.md) ve [API Tasarımı](docs/api-tasarimi.md) sistemin işleyişini ve alan kurallarını açıklar.
 
-[Postman ekran görüntüleri](postman%20ekran%20goruntuleri/)
+[Postman ekran görüntüleri](postman-ekran-goruntuleri/)
